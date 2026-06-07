@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Embedding model cache (downloaded by transformers.js at runtime)
+.cache/
+gateway/.cache/
+
+# Qdrant local storage (when running outside Docker)
+qdrant_storage/
+
+# Bench artifacts
+bench/results/
+*.k6.json
+
+#docs
+curiosity.md

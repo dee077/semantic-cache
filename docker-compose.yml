@@ -1,0 +1,46 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: semcache-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: semcache-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    # First start: pull the model with
+    #   docker exec semcache-ollama ollama pull llama3.2:1b
+
+  gateway:
+    build: ./gateway
+    container_name: semcache-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: llama3.2:1b
+      LOG_LEVEL: info
+      PREPROCESS_QUERY: "true"
+      HYBRID_SEARCH: "false"
+    depends_on:
+      - qdrant
+      - ollama
+    restart: unless-stopped
+    volumes:
+      # Persist the embedder model cache across container restarts
+      - hf_cache:/root/.cache/huggingface
+
+volumes:
+  qdrant_data:
+  ollama_data:
+  hf_cache:

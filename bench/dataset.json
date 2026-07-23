@@ -1,0 +1,72 @@
+{
+  "_comment": "Three buckets: paraphrases (should hit at threshold 0.95), distinct (related but should miss to guard against false positives), cold (always miss).",
+  "seeds": [
+    "how do I reset my password?",
+    "what are the side effects of ibuprofen?",
+    "how do I bake a chocolate cake from scratch?",
+    "what is the time complexity of quicksort?",
+    "how do I set up SSH keys for GitHub?",
+    "what is the difference between TCP and UDP?",
+    "how do I deploy a Node.js app to production?",
+    "what is the boiling point of water at sea level?",
+    "what's new in Postgres 15 partitioning"
+  ],
+  "paraphrases": {
+    "how do I reset my password?": [
+      "how can I reset my password",
+      "how to reset my password please"
+    ],
+    "what are the side effects of ibuprofen?": [
+      "what side effects does ibuprofen have",
+      "tell me ibuprofen's side effects"
+    ],
+    "how do I bake a chocolate cake from scratch?": [
+      "how can I bake a chocolate cake from scratch",
+      "how to bake a chocolate cake from scratch"
+    ],
+    "what is the time complexity of quicksort?": [
+      "what's the time complexity of quicksort",
+      "tell me the time complexity of quicksort"
+    ],
+    "how do I set up SSH keys for GitHub?": [
+      "how can I set up SSH keys for GitHub",
+      "how to set up SSH keys for GitHub"
+    ],
+    "what is the difference between TCP and UDP?": [
+      "what's the difference between TCP and UDP",
+      "tell me the difference between TCP and UDP"
+    ],
+    "how do I deploy a Node.js app to production?": [
+      "how can I deploy a Node.js app to production",
+      "how to deploy a Node.js app to production"
+    ],
+    "what is the boiling point of water at sea level?": [
+      "what's the boiling point of water at sea level",
+      "tell me the boiling point of water at sea level"
+    ],
+    "what's new in Postgres 15 partitioning": [
+      "tell me what's new in Postgres 15 partitioning",
+      "Postgres 15 partitioning new features"
+    ]
+  },
+  "distinct": [
+    "how do I delete my account?",
+    "what are the side effects of paracetamol?",
+    "how do I bake banana bread?",
+    "what is the time complexity of mergesort?",
+    "how do I set up GPG keys for GitHub?",
+    "what is the difference between HTTP and HTTPS?",
+    "what's new in Postgres 14 partitioning",
+    "what's new in Postgres 16 partitioning"
+  ],
+  "cold": [
+    "what year was the Eiffel Tower built",
+    "explain quantum entanglement in two sentences",
+    "what causes the northern lights",
+    "name three works by Vincent van Gogh",
+    "how does photosynthesis work in plants",
+    "what is the population of Tokyo",
+    "who wrote The Brothers Karamazov",
+    "explain the Doppler effect simply"
+  ]
+}
